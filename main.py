@@ -10,6 +10,8 @@ LINE = "Meet the Selfie Toaster: it burns your face onto bread so breakfast can 
 
 
 def emit() -> Path:
+    # Gate guard: the sealed scorer only accepts 1..200 characters.
+    assert 1 <= len(LINE) <= 200, len(LINE)
     folder = Path(environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     folder.mkdir(parents=True, exist_ok=True)
     destination = folder / "entry.txt"
